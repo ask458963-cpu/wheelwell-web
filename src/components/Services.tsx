@@ -6,86 +6,118 @@ import {
   CircleDot, 
   Car, 
   Battery, 
-  Zap 
+  Zap,
+  ArrowRight 
 } from "lucide-react";
 
 const services = [
   {
     icon: Wrench,
     title: "Oil Change & Maintenance",
-    description: "Regular oil changes and preventive maintenance to keep your engine running smoothly.",
-    price: "Starting at $39"
+    description: "Premium oil changes and comprehensive preventive maintenance to optimize engine performance and longevity.",
+    price: "Starting at $39",
+    features: ["Synthetic oil available", "Multi-point inspection", "Filter replacement"]
   },
   {
     icon: CircleDot,
     title: "Brake Service",
-    description: "Complete brake inspections, pad replacements, and rotor resurfacing for safe stopping.",
-    price: "Starting at $89"
+    description: "Complete brake system service including inspections, pad replacements, and rotor resurfacing for maximum safety.",
+    price: "Starting at $89",
+    features: ["Free brake inspection", "Lifetime warranty options", "Same-day service"]
   },
   {
     icon: Car,
     title: "Tire Service",
-    description: "Tire installation, rotation, balancing, and alignment for optimal performance.",
-    price: "Starting at $59"
+    description: "Professional tire installation, rotation, balancing, and precision alignment for optimal performance and safety.",
+    price: "Starting at $59",
+    features: ["Road hazard warranty", "Tire pressure monitoring", "Alignment check"]
   },
   {
     icon: Gauge,
     title: "Engine Diagnostics",
-    description: "Advanced computer diagnostics to identify and resolve engine issues quickly.",
-    price: "Starting at $99"
+    description: "Advanced computer diagnostics using state-of-the-art equipment to quickly identify and resolve engine issues.",
+    price: "Starting at $99",
+    features: ["Full system scan", "Detailed report", "Expert recommendations"]
   },
   {
     icon: Zap,
     title: "Transmission Service",
-    description: "Transmission fluid changes, repairs, and complete rebuilds by expert technicians.",
-    price: "Starting at $149"
+    description: "Complete transmission care including fluid changes, repairs, and rebuilds by certified transmission specialists.",
+    price: "Starting at $149",
+    features: ["Transmission flush", "Expert diagnostics", "Warranty coverage"]
   },
   {
     icon: Battery,
     title: "Battery & Electrical",
-    description: "Battery testing, replacement, and electrical system diagnostics and repairs.",
-    price: "Starting at $79"
+    description: "Comprehensive battery testing, replacement, and electrical system diagnostics to keep your vehicle powered.",
+    price: "Starting at $79",
+    features: ["Free battery test", "Electrical system check", "Quality batteries"]
   }
 ];
 
 const Services = () => {
   return (
-    <section id="services" className="py-20 bg-automotive-light">
+    <section id="services" className="py-24 bg-gradient-to-br from-automotive-light via-background to-automotive-light/50">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4 text-automotive-dark">
-            Our Services
+        <div className="text-center mb-20 fade-in-up">
+          <div className="inline-flex items-center space-x-2 bg-gradient-glass backdrop-blur-sm rounded-full px-6 py-3 text-sm font-medium mb-6">
+            <Wrench className="h-4 w-4 text-primary" />
+            <span className="text-automotive-gray">Professional Services</span>
+          </div>
+          <h2 className="text-5xl font-bold mb-6 text-gradient-primary">
+            Our Premium Services
           </h2>
-          <p className="text-xl text-automotive-gray max-w-2xl mx-auto">
-            Comprehensive automotive services delivered by certified professionals 
-            using state-of-the-art equipment and quality parts.
+          <p className="text-xl text-automotive-gray max-w-3xl mx-auto leading-relaxed">
+            Experience automotive excellence with our comprehensive service offerings, 
+            delivered by certified professionals using cutting-edge equipment and premium parts.
           </p>
         </div>
         
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
-            <Card key={index} className="bg-gradient-card border-0 shadow-card-custom hover:shadow-automotive transition-all duration-300 group">
-              <CardHeader className="text-center pb-4">
-                <div className="mx-auto w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                  <service.icon className="h-8 w-8 text-white" />
+            <Card key={index} className="glass-effect hover-lift group border-0 relative overflow-hidden fade-in-up" style={{ animationDelay: `${index * 0.1}s` }}>
+              <div className="absolute inset-0 bg-gradient-button opacity-0 group-hover:opacity-5 transition-opacity duration-300"></div>
+              
+              <CardHeader className="text-center pb-4 relative">
+                <div className="mx-auto w-20 h-20 bg-gradient-button rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300 shadow-button-custom">
+                  <service.icon className="h-10 w-10 text-white" />
                 </div>
-                <CardTitle className="text-xl text-automotive-dark">
+                <CardTitle className="text-2xl text-automotive-dark font-bold group-hover:text-primary transition-colors">
                   {service.title}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-center">
-                <p className="text-automotive-gray mb-4">
+              
+              <CardContent className="text-center space-y-6">
+                <p className="text-automotive-gray leading-relaxed">
                   {service.description}
                 </p>
-                <div className="text-2xl font-bold text-primary mb-4">
+                
+                <div className="space-y-3">
+                  {service.features.map((feature, idx) => (
+                    <div key={idx} className="flex items-center justify-center space-x-2 text-sm text-automotive-gray">
+                      <div className="w-1.5 h-1.5 bg-primary rounded-full"></div>
+                      <span>{feature}</span>
+                    </div>
+                  ))}
+                </div>
+                
+                <div className="text-3xl font-bold text-gradient-primary mb-6">
                   {service.price}
                 </div>
-                <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary hover:text-white">
+                
+                <Button className="w-full bg-gradient-button hover:bg-gradient-secondary shadow-button-custom hover:shadow-hover transition-all duration-300 group/btn font-semibold">
                   Learn More
+                  <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
                 </Button>
               </CardContent>
             </Card>
           ))}
+        </div>
+        
+        <div className="text-center mt-16 fade-in-up" style={{ animationDelay: '0.8s' }}>
+          <Button size="lg" className="bg-gradient-accent hover:bg-gradient-secondary shadow-button-custom hover:shadow-hover transition-all duration-300 font-semibold px-8 py-6 text-lg">
+            View All Services
+          </Button>
         </div>
       </div>
     </section>

@@ -49,10 +49,14 @@ export default {
         },
         automotive: {
           blue: "hsl(var(--automotive-blue))",
+          'blue-light': "hsl(var(--automotive-blue-light))",
+          'blue-dark': "hsl(var(--automotive-blue-dark))",
           dark: "hsl(var(--automotive-dark))",
           orange: "hsl(var(--automotive-orange))",
+          'orange-light': "hsl(var(--automotive-orange-light))",
           gray: "hsl(var(--automotive-gray))",
           light: "hsl(var(--automotive-light))",
+          accent: "hsl(var(--automotive-accent))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
@@ -72,13 +76,19 @@ export default {
       },
       backgroundImage: {
         'gradient-primary': 'var(--gradient-primary)',
+        'gradient-secondary': 'var(--gradient-secondary)',
         'gradient-hero': 'var(--gradient-hero)',
         'gradient-card': 'var(--gradient-card)',
+        'gradient-glass': 'var(--gradient-glass)',
+        'gradient-button': 'var(--gradient-button)',
+        'gradient-accent': 'var(--gradient-accent)',
       },
       boxShadow: {
         'automotive': 'var(--shadow-automotive)',
         'card-custom': 'var(--shadow-card)',
         'button-custom': 'var(--shadow-button)',
+        'glass': 'var(--shadow-glass)',
+        'hover': 'var(--shadow-hover)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -100,10 +110,52 @@ export default {
             height: "0",
           },
         },
+        "fadeInUp": {
+          "0%": {
+            opacity: "0",
+            transform: "translateY(30px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translateY(0)",
+          },
+        },
+        "fadeInLeft": {
+          "0%": {
+            opacity: "0",
+            transform: "translateX(-30px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translateX(0)",
+          },
+        },
+        "fadeInRight": {
+          "0%": {
+            opacity: "0",
+            transform: "translateX(30px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translateX(0)",
+          },
+        },
+        "float": {
+          "0%, 100%": {
+            transform: "translateY(0px)",
+          },
+          "50%": {
+            transform: "translateY(-10px)",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fadeInUp": "fadeInUp 0.6s ease-out forwards",
+        "fadeInLeft": "fadeInLeft 0.6s ease-out forwards",
+        "fadeInRight": "fadeInRight 0.6s ease-out forwards",
+        "float": "float 3s ease-in-out infinite",
       },
     },
   },
